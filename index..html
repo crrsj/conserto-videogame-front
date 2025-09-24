@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Manutenção de Videogames</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: url('https://img.freepik.com/vetores-premium/desenho-de-simbolos-vetoriais-de-consolas-de-jogos-para-smartphones-modernos_1316704-44331.jpg?semt=ais_incoming&w=740&q=80') no-repeat center center fixed;
+      background-size: cover;
+    }
+    .overlay {
+      background: rgba(0, 0, 0, 0.8);
+      min-height: 100vh;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay flex flex-col items-center">
+
+    <!-- Header -->
+    <header class="w-full bg-black bg-opacity-80 p-5 text-center shadow-lg">
+      <h1 class="text-3xl font-bold text-orange-500">🎮 Aracaju: Manutenção de Videogames</h1>
+    </header>
+
+    <!-- Container principal -->
+    <main class="w-full max-w-4xl mt-8 bg-gray-900 bg-opacity-90 text-white shadow-2xl rounded-xl p-6">
+      
+      <!-- Campo de busca -->
+      <div class="flex justify-between items-center mb-6">
+        <input type="number" id="inputBuscaOrdem" placeholder="Buscar por Ordem de Serviço..." 
+         class="border border-orange-500 rounded-lg p-2 text-black">
+        <button onclick="buscarPorOrdem()" class="bg-orange-600 hover:bg-orange-700 px-4 py-2 rounded-lg text-white">
+         Buscar
+       </button>
+      </div>
+      <!-- Formulário -->
+      <h2 class="text-xl font-semibold text-orange-400 mb-4">Cadastrar Serviço</h2>
+      <form id="formVideogame" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input type="text" id="ordemServico" placeholder="Ordem de Serviço (gerado pela API)" disabled class="border border-orange-400 rounded-lg p-2 text-gray-400 bg-gray-800 cursor-not-allowed">
+        <input type="text" id="cliente" placeholder="Nome do Cliente" class="border border-orange-400 rounded-lg p-2 text-black">
+        <input type="text" id="telefone" placeholder="Telefone do Cliente ex: 79984145527" class="border border-orange-400 rounded-lg p-2 text-black">
+        <select id="console" class="border border-orange-400 rounded-lg p-2 text-black">
+          <option value="">Selecione o Console</option>
+          <option value="PS4">PS4</option>
+          <option value="PS5">PS5</option>
+          <option value="XBOX_360">XBOX 360</option>
+          <option value=SERIES_X>SERIES X</option>
+          <option value="SERIES_S">SERIES S</option>
+          <option value="SWITCH">SWITCH</option>
+          <option value="SWITCH_II">SWITCH_II</option>
+        </select>
+        <input type="text" id="problema" placeholder="Problema Relatado" class="border border-orange-400 rounded-lg p-2 text-black">
+        <input type="number" id="valor" placeholder="Valor do Serviço (R$)" class="border border-orange-400 rounded-lg p-2 text-black">
+        <button type="button" class="bg-orange-600 text-white rounded-lg p-2 hover:bg-orange-700 transition col-span-1 md:col-span-2"
+          onclick="cadastrarServico()">Cadastrar</button>
+      </form>
+
+      <!-- Lista -->
+      <h2 class="text-xl font-semibold text-orange-400 mt-8 mb-4">Lista de Serviços</h2>
+      <ul id="listaVideogames" class="space-y-3">
+        <!-- Exemplo de item -->
+        <li class="bg-gray-800 p-4 rounded-lg shadow flex justify-between items-center">
+          <div>
+            <p class="font-bold text-orange-400">OS: #12345</p>
+            <p>Cliente: João Silva</p>
+            <p>Console: PS5</p>
+            <p>Problema: Não liga</p>
+            <p>Valor: R$ 250,00</p>
+          </div>
+          <div class="flex space-x-3">
+            <button class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded-lg">Editar</button>
+            <button class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded-lg">Excluir</button>
+          </div>
+        </li>
+      </ul>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center">
+    <div class="bg-gray-900 text-white rounded-xl p-6 w-96 shadow-xl">
+      <h2 class="text-xl font-bold text-orange-400 mb-4">Editar Serviço</h2>
+      <form class="grid grid-cols-1 gap-3">
+        <input type="text" placeholder="Nome do Cliente" class="border border-orange-400 rounded-lg p-2 text-black" id="modalCliente">
+        <input type="text" placeholder="Telefone" class="border border-orange-400 rounded-lg p-2 text-black" id="modalTelefone">
+        <select class="border border-orange-400 rounded-lg p-2 text-black" id="modalConsole">
+          <option value="">Selecione o Console</option>
+          <option value="PS4">PS4</option>
+          <option value="PS5">PS5</option>
+          <option value="XBOX_360">XBOX 360</option>
+          <option value=SERIES_X>SERIES X</option>
+          <option value="SERIES_S">SERIES S</option>
+          <option value="SWITCH">SWITCH</option>
+          <option value="SWITCH_II">SWITCH_II</option>
+        </select>
+        <input type="text" placeholder="Problema" class="border border-orange-400 rounded-lg p-2 text-black" id="modalProblema">
+        <input type="number" placeholder="Valor do Serviço" class="border border-orange-400 rounded-lg p-2 text-black" id="modalValor">
+        <div class="flex justify-end space-x-3 mt-4">
+          <button type="button" class="bg-gray-600 px-4 py-2 rounded-lg hover:bg-gray-700" onclick="fecharModal()">Cancelar</button>
+          <button type="button" onclick="atualizarServico()" 
+          class="bg-orange-600 px-4 py-2 rounded-lg hover:bg-orange-700">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
